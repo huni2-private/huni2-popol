@@ -47,6 +47,7 @@ function AdminWriteInner() {
   const [initialLoad, setInitialLoad] = useState(false);
   const [originalSlug, setOriginalSlug] = useState<string | null>(null);
   const [projectKeys, setProjectKeys] = useState<string[]>([]);
+  const [existingTags, setExistingTags] = useState<string[]>([]);
   const { toast, showToast } = useAdminToast();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -56,6 +57,11 @@ function AdminWriteInner() {
   useEffect(() => {
     supabase.from('projects').select('title, project_key').then(({ data }) => {
       setProjectKeys((data ?? []).map(p => p.project_key || p.title).filter(Boolean));
+    });
+    supabase.from('logs').select('tags').then(({ data }) => {
+      const counts: Record<string, number> = {};
+      (data ?? []).forEach(row => (row.tags ?? []).forEach((t: string) => { counts[t] = (counts[t] ?? 0) + 1; }));
+      setExistingTags(Object.keys(counts).sort((a, b) => counts[b] - counts[a]));
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -232,13 +238,17 @@ function AdminWriteInner() {
                   <Tag className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 opacity-30" />
                   <input
                     type="text"
+                    list="tag-options"
                     placeholder="Firebase, BugFix, ..."
                     className="input input-bordered input-sm w-full pl-9 bg-base-100"
                     value={tags}
                     onChange={e => setTags(e.target.value)}
                   />
                 </div>
-                <label className="label"><span className="label-text-alt opacity-40">기술·유형만, 쉼표 구분</span></label>
+                <datalist id="tag-options">
+                  {existingTags.map(t => <option key={t} value={t} />)}
+                </datalist>
+                <label className="label"><span className="label-text-alt opacity-40">기술·유형만, 쉼표 구분 · 새로 만들기 전에 기존 태그부터</span></label>
               </div>
 
               <div className="form-control">
