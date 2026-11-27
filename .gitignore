@@ -47,3 +47,8 @@ next-env.d.ts
 .bkit/
 asset/
 .originkit/
+
+# 1회성 시딩/마이그레이션 스크립트 — 로컬에만 두고 커밋하지 않는다
+# (service-role 키로 DB를 직접 덮어쓰는 스크립트라, public 레포에 남으면
+#  나중에 잘못 재실행해 admin에서 고친 내용을 옛 스냅샷으로 되돌릴 위험이 있다)
+scripts/*.mjs
