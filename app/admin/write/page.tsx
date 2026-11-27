@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useState, useEffect, Suspense } from 'react';
+import { useState, useEffect, useMemo, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Save, ArrowLeft, Loader2, Image as ImageIcon, Type, Tag, Eye, EyeOff, CalendarDays, Check } from 'lucide-react';
 import Link from 'next/link';
@@ -48,6 +48,7 @@ function AdminWriteInner() {
   const [originalSlug, setOriginalSlug] = useState<string | null>(null);
   const [projectKeys, setProjectKeys] = useState<string[]>([]);
   const [existingTags, setExistingTags] = useState<string[]>([]);
+  const [showTagSuggestions, setShowTagSuggestions] = useState(false);
   const { toast, showToast } = useAdminToast();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -127,6 +128,23 @@ function AdminWriteInner() {
       router.push('/admin/logs');
       router.refresh();
     }
+  };
+
+  // 태그 입력은 쉼표로 구분된 하나의 문자열(tags)이다. 자동완성은 "마지막(입력 중인) 토큰"만
+  // 대상으로 하고, 고르면 그 토큰만 완성된 태그로 교체한다 — 앞서 입력해둔 태그들은 그대로 둔다.
+  const tagSegments = tags.split(',');
+  const currentTagToken = tagSegments[tagSegments.length - 1].trim().toLowerCase();
+  const typedTags = new Set(tagSegments.slice(0, -1).map(t => t.trim()).filter(Boolean));
+  const tagSuggestions = useMemo(() => {
+    return existingTags
+      .filter(t => !typedTags.has(t) && t.toLowerCase().includes(currentTagToken))
+      .slice(0, 8);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [existingTags, currentTagToken, tags]);
+
+  const selectTag = (tag: string) => {
+    const priorTags = tagSegments.slice(0, -1).map(t => t.trim()).filter(Boolean);
+    setTags([...priorTags, tag].join(', ') + ', ');
   };
 
   if (initialLoad) {
@@ -238,16 +256,28 @@ function AdminWriteInner() {
                   <Tag className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 opacity-30" />
                   <input
                     type="text"
-                    list="tag-options"
                     placeholder="Firebase, BugFix, ..."
                     className="input input-bordered input-sm w-full pl-9 bg-base-100"
                     value={tags}
                     onChange={e => setTags(e.target.value)}
+                    onFocus={() => setShowTagSuggestions(true)}
+                    onBlur={() => setShowTagSuggestions(false)}
                   />
+                  {showTagSuggestions && tagSuggestions.length > 0 && (
+                    <div className="absolute z-10 top-full mt-1 w-full bg-base-100 border border-base-content/10 rounded-lg shadow-lg overflow-hidden">
+                      {tagSuggestions.map(t => (
+                        <button
+                          key={t}
+                          type="button"
+                          onMouseDown={e => { e.preventDefault(); selectTag(t); }}
+                          className="w-full text-left px-3 py-1.5 text-sm hover:bg-base-200"
+                        >
+                          {t}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                <datalist id="tag-options">
-                  {existingTags.map(t => <option key={t} value={t} />)}
-                </datalist>
                 <label className="label"><span className="label-text-alt opacity-40">기술·유형만, 쉼표 구분 · 새로 만들기 전에 기존 태그부터</span></label>
               </div>
 
