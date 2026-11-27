@@ -40,7 +40,7 @@ export default function ImpactClient({ stats }: { stats: ImpactStat[] }) {
               className="card bg-base-200 border border-base-content/5 hover:border-primary/30 transition-colors"
             >
               <div className="card-body p-8 gap-3">
-                <p className="text-7xl font-black font-mono text-primary leading-none">
+                <p className="text-7xl font-black font-mono text-primary leading-none break-keep">
                   {stat.metric}
                 </p>
                 <p className="text-xl font-bold">{stat.title}</p>
