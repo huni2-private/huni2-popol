@@ -158,6 +158,7 @@ test('empty periods return zeros and empty lists rather than errors or invented 
 
 async function importAppModule(path, replacements = []) {
   let text = await readFile(new URL(path, root), 'utf8');
+  text = text.replace("import './analytics.css';", '');
   text = text.replace("import { createClient } from '@/lib/supabase/server';", 'const createClient = async () => globalThis.__analyticsSupabase;');
   text = text.replace("import { isAdminUser } from '@/lib/isAdminUser';", "const isAdminUser = email => email === 'admin@example.com';");
   text = text.replaceAll("from '@/lib/analytics'", `from '${helperUrl}'`);
