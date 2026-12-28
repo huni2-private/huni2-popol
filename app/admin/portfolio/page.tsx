@@ -322,8 +322,8 @@ export default function AdminPortfolio() {
       {/* ── Modal ─────────────────────────────────────────── */}
       {open && (
         <div className="modal modal-open">
-          <div className="modal-box max-w-3xl w-full rounded-3xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between mb-6">
+          <div className="admin-edit-modal modal-box max-w-3xl w-full rounded-3xl">
+            <div className="flex items-center justify-between shrink-0">
               <h3 className="text-xl font-bold">
                 {editId ? '프로젝트 편집' : '새 프로젝트'}
               </h3>
@@ -332,7 +332,7 @@ export default function AdminPortfolio() {
               </button>
             </div>
 
-            <div className="space-y-4">
+            <div className="min-h-0 flex-1 overflow-y-auto space-y-4 pr-1">
               {/* Title */}
               <div className="form-control">
                 <label className="label"><span className="label-text font-bold">제목 *</span></label>
@@ -398,7 +398,7 @@ export default function AdminPortfolio() {
               </div>
 
               {/* Type + Status */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="form-control">
                   <label className="label"><span className="label-text font-bold">유형</span></label>
                   <select
@@ -599,7 +599,7 @@ export default function AdminPortfolio() {
               </div>
             </div>
 
-            <div className="modal-action mt-8">
+            <div className="modal-action mt-0 pt-3 border-t border-base-content/10 shrink-0">
               <button onClick={() => setOpen(false)} className="btn btn-ghost rounded-2xl">취소</button>
               <button
                 onClick={handleSave}

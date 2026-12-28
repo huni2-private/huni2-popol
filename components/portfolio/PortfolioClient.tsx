@@ -110,12 +110,12 @@ export default function PortfolioClient({
     : { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 } };
 
   return (
-    <div className="space-y-10">
+    <div className="max-w-6xl mx-auto space-y-5">
       <div>
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight [word-break:keep-all] text-balance">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight [word-break:keep-all] text-balance">
           {t.portfolio.page_title}
         </h1>
-        <p className="mt-3 max-w-xl text-sm sm:text-base text-base-content/60 leading-relaxed [word-break:keep-all]">
+        <p className="mt-2 max-w-xl text-sm text-base-content/60 leading-relaxed [word-break:keep-all]">
           {t.portfolio.page_desc}
         </p>
       </div>
@@ -162,7 +162,7 @@ export default function PortfolioClient({
               )}
             </div>
           ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
             {filteredProjects.map((project, index) => {
               const matchKey = (project.project_key || project.title).toLowerCase();
               const stat = impactStats.find(s => s.project?.toLowerCase() === matchKey);
@@ -185,18 +185,18 @@ export default function PortfolioClient({
                   />
 
                   {/* 이미지 */}
-                  <div className="relative aspect-[16/10] overflow-hidden bg-base-300 shrink-0">
+                  <div className="relative h-36 sm:h-40 lg:h-44 overflow-hidden bg-base-300 shrink-0">
                     {project.image_url ? (
                       <>
                         <div className="absolute inset-0 z-0" aria-hidden="true">
                           <Image src={project.image_url} alt="" fill
                             className="object-cover blur-2xl scale-110 opacity-25"
-                            sizes="50vw" />
+                            sizes="(max-width: 767px) 100vw, 50vw" />
                         </div>
                         <div className="absolute inset-0 z-[1] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]">
                           <Image src={project.image_url} alt={project.title} fill
                             className="object-contain p-4 drop-shadow-[0_18px_30px_rgba(0,0,0,0.18)]"
-                            sizes="(max-width: 1024px) 100vw, 50vw" />
+                            sizes="(max-width: 767px) 100vw, 50vw" />
                         </div>
                       </>
                     ) : (
@@ -204,7 +204,7 @@ export default function PortfolioClient({
                     )}
                   </div>
 
-                  <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+                  <div className="flex flex-1 flex-col gap-2.5 p-4">
                     <div className="flex items-center gap-1.5">
                       <span className={meta.badgeClass}>{meta.label}</span>
                       <span className="ml-auto text-[10px] text-base-content/30">
@@ -212,7 +212,7 @@ export default function PortfolioClient({
                       </span>
                     </div>
 
-                    <h2 className="font-extrabold text-lg sm:text-xl leading-snug [word-break:keep-all]">
+                    <h2 className="font-extrabold text-lg leading-snug [word-break:keep-all]">
                       {project.title}
                     </h2>
 

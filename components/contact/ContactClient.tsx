@@ -69,29 +69,29 @@ export default function ContactClient({ info }: { info: ContactInfo }) {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-12">
+    <div className="max-w-4xl mx-auto space-y-5">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-center space-y-4"
+        className="text-center space-y-2"
       >
-        <h1 className="text-4xl font-bold italic">
+        <h1 className="text-3xl font-bold">
           {t.contact.page_title.split(' ').map((w, i) =>
             i === t.contact.page_title.split(' ').length - 1
               ? <span key={i} className="text-primary underline"> {w}</span>
               : <span key={i}>{w} </span>
           )}
         </h1>
-        <p className="text-base-content/70">{greeting ?? t.contact.page_desc}</p>
+        <p className="text-sm text-base-content/65">{greeting ?? t.contact.page_desc}</p>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 pt-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 items-start">
         {/* Contact Info */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.1 }}
-          className="space-y-8"
+          className="space-y-5"
         >
           {info.email && (
             <div className="space-y-4">
@@ -172,7 +172,7 @@ export default function ContactClient({ info }: { info: ContactInfo }) {
           transition={{ delay: 0.2 }}
           className="card bg-base-200 border border-base-content/5"
         >
-          <form onSubmit={handleSubmit} className="card-body gap-4">
+          <form onSubmit={handleSubmit} className="card-body p-4 sm:p-5 gap-3">
             <h2 className="card-title">{t.contact.form_title}</h2>
 
             <div className="space-y-1.5">
@@ -209,7 +209,7 @@ export default function ContactClient({ info }: { info: ContactInfo }) {
                 id="contact-message"
                 required
                 placeholder={t.contact.message_placeholder}
-                className="textarea textarea-bordered h-32 bg-base-100 w-full"
+                className="textarea textarea-bordered h-24 bg-base-100 w-full"
                 value={message}
                 onChange={e => setMessage(e.target.value)}
                 disabled={status === 'sending' || status === 'success'}
@@ -233,7 +233,7 @@ export default function ContactClient({ info }: { info: ContactInfo }) {
             <button
               type="submit"
               disabled={status === 'sending' || status === 'success'}
-              className="btn btn-primary mt-2 gap-2 disabled:opacity-60"
+              className="btn btn-primary gap-2 disabled:opacity-60"
             >
               {status === 'sending' ? (
                 <><Loader className="w-4 h-4 animate-spin" /> {lang === 'ko' ? '전송 중...' : 'Sending...'}</>

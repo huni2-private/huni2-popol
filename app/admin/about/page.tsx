@@ -211,7 +211,7 @@ export default function AdminAboutPage() {
     <div className="max-w-4xl mx-auto space-y-8 pb-20">
       <AdminToast toast={toast} />
 
-      <div className="flex items-center justify-between">
+      <div className="admin-toolbar">
         <div className="flex items-center gap-3">
           <Link href="/admin" className="btn btn-ghost btn-sm rounded-full"><ArrowLeft className="w-4 h-4" /></Link>
           <h1 className="text-2xl font-black">About 관리</h1>

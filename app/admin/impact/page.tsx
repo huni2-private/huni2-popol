@@ -152,13 +152,13 @@ export default function AdminImpactPage() {
       {/* Modal */}
       {open && (
         <div className="modal modal-open">
-          <div className="modal-box max-w-lg rounded-3xl">
-            <div className="flex items-center justify-between mb-6">
+          <div className="admin-edit-modal modal-box max-w-lg rounded-3xl">
+            <div className="flex items-center justify-between shrink-0">
               <h3 className="text-xl font-bold">{editId ? '수치 편집' : '새 임팩트 수치'}</h3>
               <button onClick={() => setOpen(false)} className="btn btn-ghost btn-circle btn-sm"><X className="w-5 h-5" /></button>
             </div>
 
-            <div className="space-y-4">
+            <div className="min-h-0 flex-1 overflow-y-auto space-y-4 pr-1">
               <div className="form-control">
                 <label className="label">
                   <span className="label-text font-bold">프로젝트</span>
@@ -177,7 +177,7 @@ export default function AdminImpactPage() {
                 </datalist>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="form-control">
                   <label className="label">
                     <span className="label-text font-bold">수치 *</span>
@@ -191,7 +191,7 @@ export default function AdminImpactPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="form-control">
                   <label className="label">
                     <span className="label-text font-bold">Before</span>
@@ -232,7 +232,7 @@ export default function AdminImpactPage() {
               </div>
             </div>
 
-            <div className="modal-action mt-6">
+            <div className="modal-action mt-0 pt-3 border-t border-base-content/10 shrink-0">
               <button onClick={() => setOpen(false)} className="btn btn-ghost rounded-2xl">취소</button>
               <button onClick={handleSave} disabled={saving} className="btn btn-primary rounded-2xl px-8">
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}

@@ -117,26 +117,28 @@ export default function LogListClient({
   const visibleLogs = filteredLogs.slice(0, displayLimit);
 
   return (
-    <div className="space-y-8">
-      <div className="space-y-4">
-        <h1 className="text-4xl font-bold italic">{t.log.page_title}</h1>
-        <p className="text-base-content/70">{t.log.page_desc}</p>
+    <div className="space-y-4">
+      <div className="space-y-2">
+        <h1 className="text-3xl font-bold">{t.log.page_title}</h1>
+        <p className="text-sm text-base-content/60">{t.log.page_desc}</p>
       </div>
 
       {/* 상단 필터 영역 */}
-      <div className="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
-        <div className="relative group w-full md:max-w-md">
+      <div className="flex flex-wrap gap-3 items-center justify-between">
+        <div className="relative group w-full sm:max-w-md">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-base-content/30 group-focus-within:text-primary transition-colors" />
           <input
             type="text"
+            aria-label={t.log.search_placeholder}
             placeholder={t.log.search_placeholder}
-            className="input input-bordered pl-12 bg-base-200 rounded-2xl w-full h-12 focus:ring-2 focus:ring-primary/20 border-base-content/10"
+            className="input input-bordered pl-12 bg-base-200 rounded-xl w-full h-10 focus:ring-2 focus:ring-primary/20 border-base-content/10"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
           {search && (
             <button
               onClick={() => setSearch('')}
+              aria-label={lang === 'ko' ? '검색 지우기' : 'Clear search'}
               className="absolute right-4 top-1/2 -translate-y-1/2 p-1 hover:bg-base-300 rounded-full transition-colors"
             >
               <X className="w-3 h-3 opacity-50" />
@@ -157,11 +159,18 @@ export default function LogListClient({
             </button>
           </div>
         )}
+        <p aria-live="polite" className="text-xs text-base-content/50">{lang === 'ko' ? `${filteredLogs.length}개의 글` : `${filteredLogs.length} posts`}</p>
       </div>
 
+      <details className="rounded-xl border border-base-content/10 bg-base-200/40">
+        <summary className="cursor-pointer px-4 py-2.5 text-xs font-bold text-base-content/65">
+          {lang === 'ko' ? '프로젝트 · 태그 필터' : 'Project & tag filters'}
+          {(selectedProject || selectedTag) && <span className="ml-2 text-primary">{[selectedProject, selectedTag && `#${selectedTag}`].filter(Boolean).join(' · ')}</span>}
+        </summary>
+        <div className="px-4 pb-3 space-y-3">
       {/* 프로젝트 필터 */}
       {allProjects.length > 0 && (
-        <div className="flex flex-wrap gap-2 pb-4 border-b border-base-content/5">
+        <div className="flex flex-wrap gap-2 pb-3 border-b border-base-content/5">
           <button
             onClick={() => setSelectedProject(null)}
             className={`btn btn-xs rounded-lg px-3 normal-case font-bold ${selectedProject === null ? 'btn-primary' : 'btn-ghost bg-base-200'}`}
@@ -181,7 +190,7 @@ export default function LogListClient({
       )}
 
       {/* 태그 클라우드 */}
-      <div className="space-y-4 pb-6 border-b border-base-content/5">
+      <div className="space-y-3">
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setSelectedTag(null)}
@@ -219,6 +228,11 @@ export default function LogListClient({
           )}
         </div>
       </div>
+        </div>
+      </details>
+      {(search || selectedProject || selectedTag) && (
+        <button onClick={() => { setSearch(''); setSelectedTag(null); setSelectedProject(null); }} className="text-xs font-bold text-primary inline-flex items-center gap-1"><X className="w-3 h-3" />{t.log.clear_filters}</button>
+      )}
 
       {/* 선택된 프로젝트의 임팩트 요약 */}
       {projectImpactStats.length > 0 && (
@@ -229,8 +243,8 @@ export default function LogListClient({
         >
           {projectImpactStats.map(stat => (
             <div key={stat.id} className="card bg-base-200 border border-base-content/5">
-              <div className="card-body p-6 gap-2">
-                <p className="text-4xl font-black font-mono text-primary leading-none">{stat.metric}</p>
+              <div className="card-body p-4 gap-2">
+                <p className="text-2xl font-black font-mono text-primary leading-none">{stat.metric}</p>
                 <p className="font-bold text-sm">{stat.title}</p>
                 {(stat.before || stat.after) && (
                   <div className="flex items-center gap-1.5 text-xs font-mono">
@@ -246,7 +260,7 @@ export default function LogListClient({
         </motion.div>
       )}
 
-      <div className="grid gap-6">
+      <div className="grid gap-3">
         <AnimatePresence mode="popLayout">
           {visibleLogs.length > 0 ? (
             visibleLogs.map((log) => (
@@ -261,8 +275,8 @@ export default function LogListClient({
               >
                 <Link href={`/log/${log.slug}`} className="block">
                   <div className="card bg-base-200 border border-base-content/5 hover:border-primary/30 hover:bg-base-100 transition-all overflow-hidden shadow-sm hover:shadow-md">
-                    <div className="card-body p-6 md:p-8">
-                      <div className="flex flex-wrap gap-4 text-xs font-mono text-base-content/50 mb-4">
+                    <div className="card-body p-4 sm:p-5 gap-2">
+                      <div className="flex flex-wrap gap-3 text-[11px] font-mono text-base-content/50">
                         <span className="flex items-center gap-1.5">
                           <Calendar className="w-3.5 h-3.5" />
                           {new Date(log.created_at).toLocaleDateString(lang === 'ko' ? 'ko-KR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
@@ -273,10 +287,10 @@ export default function LogListClient({
                         </span>
                       </div>
 
-                      <h2 className="text-xl md:text-2xl font-bold group-hover:text-primary transition-colors mb-3">
+                      <h2 className="text-lg sm:text-xl font-bold group-hover:text-primary transition-colors">
                         {log.title}
                       </h2>
-                      <p className="text-base-content/60 line-clamp-2 mb-6 leading-relaxed">
+                      <p className="text-sm text-base-content/60 line-clamp-2 leading-relaxed">
                         {log.excerpt}
                       </p>
 
@@ -295,14 +309,14 @@ export default function LogListClient({
                               {log.project}
                             </button>
                           )}
-                          {log.tags?.map(tag => (
+                          {log.tags?.slice(0, 3).map(tag => (
                             <button
                               key={tag}
                               onClick={(e) => {
                                 e.preventDefault();
                                 setSelectedTag(tag);
                               }}
-                              className={`badge badge-sm py-3 px-3 font-bold uppercase tracking-wider gap-1.5 transition-all ${
+                              className={`badge badge-sm py-2 px-2 font-bold gap-1 transition-all ${
                                 tag === selectedTag ? 'badge-primary' : 'badge-ghost hover:badge-primary'
                               }`}
                             >
@@ -334,9 +348,9 @@ export default function LogListClient({
                   ? (lang === 'ko' ? `'${selectedTag}' 태그와 일치하는 검색 결과가 없습니다.` : `No logs found for tag "${selectedTag}".`)
                   : t.log.no_results}
               </p>
-              {(search || selectedTag) && (
+              {(search || selectedTag || selectedProject) && (
                 <button
-                  onClick={() => { setSearch(''); setSelectedTag(null); }}
+                  onClick={() => { setSearch(''); setSelectedTag(null); setSelectedProject(null); }}
                   className="btn btn-outline btn-sm rounded-xl px-6"
                 >
                   {t.log.clear_filters}

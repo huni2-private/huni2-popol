@@ -50,12 +50,12 @@ export default function AdminCoverPage() {
 
   const save = async () => {
     setSaving(true);
-    await Promise.all([
+    const results = await Promise.all([
       supabase.from('site_settings').upsert({ key: 'cover_letters',    value: letters }, { onConflict: 'key' }),
       supabase.from('site_settings').upsert({ key: 'cover_letter_meta', value: meta   }, { onConflict: 'key' }),
     ]);
     setSaving(false);
-    showToast('저장됐습니다.');
+    showToast(results.some(result => result.error) ? '저장에 실패했습니다. 다시 시도해주세요.' : '저장됐습니다.');
   };
 
   /* ── 회사 조작 ── */
@@ -115,17 +115,17 @@ export default function AdminCoverPage() {
       )}
 
       {/* 헤더 */}
-      <div className="flex items-center justify-between">
+      <div className="admin-toolbar">
         <h1 className="text-2xl font-bold flex items-center gap-2">
           <FileText className="w-6 h-6 text-primary" /> 자기소개서 관리
         </h1>
-        <div className="flex gap-2 items-center">
+        <div className="flex flex-wrap gap-2 items-center">
           {/* 공개 ON/OFF */}
-          <label className="flex items-center gap-2 cursor-pointer select-none">
+          <label className="flex items-center gap-1.5 cursor-pointer select-none whitespace-nowrap">
             {meta.enabled
               ? <Eye className="w-4 h-4 text-success" />
               : <EyeOff className="w-4 h-4 text-base-content/30" />}
-            <span className="text-sm font-semibold">이력서에 표시</span>
+            <span className="text-xs font-semibold">이력서에 표시</span>
             <input type="checkbox" className="toggle toggle-success toggle-sm"
               checked={meta.enabled}
               onChange={e => setMeta(m => ({ ...m, enabled: e.target.checked }))} />
@@ -141,10 +141,26 @@ export default function AdminCoverPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-[220px_1fr] gap-6 items-start">
+      <div className="md:hidden rounded-2xl bg-base-200 p-3 space-y-3">
+        <label className="block text-xs font-bold" htmlFor="cover-company">지원 회사</label>
+        <select id="cover-company" className="select select-bordered bg-base-100 w-full" value={selectedId ?? ''} onChange={event => setSelectedId(event.target.value)}>
+          {letters.length === 0 && <option value="">회사를 추가해주세요</option>}
+          {letters.map(letter => <option key={letter.id} value={letter.id}>{letter.company || '이름 없음'}{letter.isGeneral ? ' · 범용' : ''}{meta.active_id === letter.id ? ' · 활성' : ''}</option>)}
+        </select>
+        <div className="flex flex-wrap gap-1">
+          <button onClick={addLetter} className="btn btn-ghost btn-xs"><Plus className="w-3 h-3" />회사 추가</button>
+          {cur && <>
+            <button onClick={() => setGeneral(cur.id)} aria-pressed={cur.isGeneral} className={`btn btn-ghost btn-xs ${cur.isGeneral ? 'text-warning' : ''}`}><Star className="w-3 h-3" />범용 지정</button>
+            <button onClick={() => setMeta(value => ({ ...value, active_id: cur.id }))} aria-pressed={meta.active_id === cur.id} className={`btn btn-ghost btn-xs ${meta.active_id === cur.id ? 'text-success' : ''}`}><CheckCircle2 className="w-3 h-3" />이력서에 첨부</button>
+            <button onClick={() => deleteLetter(cur.id)} className="btn btn-ghost btn-xs text-error"><Trash2 className="w-3 h-3" />삭제</button>
+          </>}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-[220px_minmax(0,1fr)] gap-4 md:gap-6 items-start">
 
         {/* 회사 목록 사이드바 */}
-        <div className="space-y-2">
+        <div className="hidden md:block space-y-2">
           <h2 className="text-xs font-bold uppercase tracking-widest opacity-50 px-1">지원 회사 목록</h2>
           {letters.map(l => (
             <div
@@ -198,18 +214,18 @@ export default function AdminCoverPage() {
 
         {/* 편집 영역 */}
         {cur ? (
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             {/* 지원 정보 */}
             <div className="card bg-base-200 border border-base-content/5">
-              <div className="card-body gap-4 py-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
+              <div className="card-body gap-4 p-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="min-w-0">
                     <label className="label pb-1"><span className="label-text text-xs font-bold">회사명</span></label>
                     <input className="input input-bordered w-full" value={cur.company}
                       onChange={e => updateLetter(cur.id, 'company', e.target.value)}
                       placeholder="토스뱅크" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <label className="label pb-1"><span className="label-text text-xs font-bold">포지션</span></label>
                     <input className="input input-bordered w-full" value={cur.position}
                       onChange={e => updateLetter(cur.id, 'position', e.target.value)}
@@ -222,11 +238,11 @@ export default function AdminCoverPage() {
             {/* 섹션 목록 */}
             {cur.sections.map((s, i) => (
               <div key={s.id} className="card bg-base-200 border border-base-content/5">
-                <div className="card-body gap-3 py-4">
+                <div className="card-body gap-3 p-4">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-mono text-primary/60 w-5 shrink-0">{i + 1}.</span>
                     <input
-                      className="input input-bordered input-sm flex-1 font-bold"
+                      className="input input-bordered input-sm flex-1 min-w-0 font-bold"
                       value={s.title}
                       onChange={e => updateSection(s.id, 'title', e.target.value)}
                       placeholder="섹션 제목 (예: 지원 동기)"
@@ -256,7 +272,7 @@ export default function AdminCoverPage() {
         ) : (
           <div className="flex flex-col items-center justify-center py-24 text-base-content/30">
             <Building2 className="w-12 h-12 mb-4" />
-            <p className="text-sm">왼쪽에서 회사를 선택하거나 추가하세요.</p>
+            <p className="text-sm">회사를 선택하거나 추가하세요.</p>
           </div>
         )}
       </div>

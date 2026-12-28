@@ -159,8 +159,8 @@ function AdminWriteInner() {
     <div className="max-w-5xl mx-auto space-y-8 pb-20">
       <AdminToast toast={toast} />
       {/* Toolbar */}
-      <div className="flex items-center justify-between border-b border-base-content/10 pb-6">
-        <div className="flex items-center gap-4">
+      <div className="admin-toolbar">
+        <div className="flex items-center gap-2">
           <Link href="/admin/logs" className="btn btn-ghost btn-circle">
             <ArrowLeft className="w-5 h-5" />
           </Link>
@@ -171,7 +171,7 @@ function AdminWriteInner() {
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <button
             onClick={() => setPublished(p => !p)}
             className={`btn btn-sm rounded-full gap-2 ${published ? 'btn-success' : 'btn-ghost bg-base-200'}`}
@@ -182,7 +182,7 @@ function AdminWriteInner() {
           <button
             onClick={handleSave}
             disabled={saveStatus !== 'idle'}
-            className={`btn px-8 rounded-full shadow-lg transition-all ${
+            className={`btn btn-sm px-5 rounded-xl transition-all ${
               saveStatus === 'saved'
                 ? 'btn-success shadow-success/20'
                 : 'btn-primary hover:shadow-primary/20'
