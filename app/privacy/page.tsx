@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: '개인정보 처리방침 | HUNI²',
-  description: '우측 하단 AI 챗봇이 수집하는 개인정보에 대한 처리방침.',
+  description: 'AI 챗봇의 개인정보 처리방침과 사이트 방문 통계 쿠키 안내.',
 };
 
 export default function PrivacyPage() {
@@ -10,11 +10,11 @@ export default function PrivacyPage() {
     <article className="max-w-2xl mx-auto space-y-10 text-base-content">
       <header>
         <h1 className="text-2xl font-bold mb-1">개인정보 처리방침</h1>
-        <p className="text-sm text-base-content/50">시행일자 2026-11-19</p>
+        <p className="text-sm text-base-content/50">최종 수정일 2026-12-28</p>
         <p className="text-sm text-base-content/60 mt-4 leading-relaxed">
           이 페이지는 사이트 우측 하단 AI 챗봇 위젯이 수집하는 개인정보에 대한 처리방침입니다.
           사이트 운영자(이하 &ldquo;운영자&rdquo;)는 허창훈 개인이며, 본 챗봇은 포트폴리오 사이트 방문자 응대 목적의
-          비상업적 서비스입니다.
+          비상업적 서비스입니다. 사이트 방문 통계를 위한 쿠키 안내도 아래에 포함합니다.
         </p>
       </header>
 
@@ -69,6 +69,13 @@ export default function PrivacyPage() {
           종료한 대화는 최근 10개까지 확인할 수 있으며 마지막 저장 후 24시간이 지난 기록은 복원하지 않습니다.
           이미지 데이터는 저장하지 않습니다. 탭을 닫거나 저장소를 지우면 탭의 기록은 사라지지만 서버 대화 기록이 삭제되지는 않습니다.
           최초 안내 표시 여부만 <code>localStorage</code>에 보관합니다. 이 저장소는 서버로 전송되는 쿠키가 아닙니다.
+        </p>
+        <p className="text-sm text-base-content/70 leading-relaxed mt-3">
+          사이트 방문자 수와 많이 본 콘텐츠를 확인하기 위해 임의로 생성한 방문자 식별값을
+          자사 도메인의 <code>huni-visitor</code> 쿠키에 저장합니다. 쿠키 유효기간은 마지막 기록 시점부터 1년이며,
+          방문한 페이지 경로, 조회 시각, 확인 가능한 외부 유입 사이트의 호스트와 함께 방문 통계에 사용합니다.
+          이 방문 통계에는 IP나 브라우저 지문을 저장하지 않습니다. 브라우저 설정에서 쿠키를 차단하거나 삭제할 수 있으며,
+          쿠키를 삭제하면 이후 방문은 별도 방문자로 집계될 수 있습니다.
         </p>
       </section>
 
